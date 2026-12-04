@@ -1,0 +1,7 @@
+{
+  "name": "MY SALARY 3.0 검수",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "forwardPorts": [8765],
+  "portsAttributes": {"8765": {"label": "MY SALARY 3.0", "onAutoForward": "openPreview"}},
+  "postAttachCommand": "python3 tests/preview.py"
+}

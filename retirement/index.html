@@ -1,1 +1,21 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>퇴직금 간이 추정 | MY SALARY</title><meta name="description" content="직접 확인한 1일 기준임금과 근속일수로 퇴직금 단순 추정액을 계산합니다."><link rel="stylesheet" href="../assets/common.css"></head><body><main><a href="../">MY SALARY 홈</a><h1>퇴직금 간이 추정</h1><section><p>직접 확인한 1일 기준임금과 근속일수를 입력하세요. 지급 자격이나 평균임금, 통상임금, 퇴직소득세를 자동 판정하지 않습니다.</p><label>1일 기준임금 (원)<input id="w" type="number" min="0" value="100000"></label><label>근속일수<input id="d" type="number" min="0" value="730"></label><output id="out" aria-live="polite"></output></section><p>단순 추정식: 1일 기준임금 × 30 × 근속일수 ÷ 365. 실제 퇴직급여는 제도와 근로 조건에 따라 달라집니다.</p><a href="https://www.moel.go.kr/">고용노동부 공식 안내</a></main><script>const w=document.getElementById('w'),d=document.getElementById('d'),o=document.getElementById('out');function calc(){const a=Number(w.value),b=Number(d.value),v=Math.round(a*30*b/365);o.textContent=w.value&&d.value&&Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&a>=0&&b>=0&&Number.isSafeInteger(v)?'단순 추정액: '+v.toLocaleString('ko-KR')+'원':'입력값을 확인하세요.'}document.addEventListener('input',calc);calc()</script></body></html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>퇴직금 간이 추정 | MY SALARY</title><meta name="description" content="직접 확인한 1일 기준임금과 근속일수로 퇴직금 단순 추정액을 계산합니다."><link rel="stylesheet" href="../assets/common.css"><link rel="canonical" href="https://rsdmz9r6s5-prog.github.io/my-salary/retirement/"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'"></head><body><main><a href="../">MY SALARY 홈</a><h1>퇴직금 간이 추정</h1><section><p>퇴직금 제도 대상자의 세전 추정액입니다. 퇴직 전 3개월의 임금총액을 해당 기간의 총일수로 나눈 1일 평균임금과 1일 통상임금 중 큰 금액을 입력하세요. 제외 기간, 상여금 등은 고용노동부 계산기에서 확인하세요.</p><label>계속근로 1년 이상 및 4주 평균 주 소정근로시간 15시간 이상 요건<select id="eligible"><option value="">선택하세요</option><option value="yes">요건 충족을 확인함</option><option value="no">요건 미충족</option></select></label><label>1일 기준임금 (원)<input id="w" type="number" min="0" value="100000"></label><label>근속일수<input id="d" type="number" min="0" value="730"></label><output id="out" aria-live="polite"></output></section><p>단순 추정식: 1일 기준임금 × 30 × 근속일수 ÷ 365. 실제 퇴직급여는 제도와 근로 조건에 따라 달라집니다.</p><a href="https://www.moel.go.kr/retirementpayCal.do">고용노동부 공식 안내</a></main><script src="../assets/calculations.js"></script><script>
+const field = id => document.getElementById(id);
+function render() {
+  const status = field('eligible').value;
+  const out = field('out');
+  if (status !== 'yes') {
+    out.textContent = status === 'no' ? '입력한 조건상 법정 퇴직금 지급 대상에서 제외됩니다.' : '먼저 지급 요건을 확인하세요.';
+    return;
+  }
+  try {
+    const days = field('d').valueAsNumber;
+    if (days < 365) throw new RangeError();
+    const amount = retirement(field('w').valueAsNumber, days);
+    out.textContent = '세전 퇴직금 추정액 ' + amount.toLocaleString('ko-KR') + '원';
+  } catch {
+    out.textContent = '기준임금과 지급 요건을 충족한 근속일수를 확인하세요.';
+  }
+}
+document.addEventListener('input', render);
+render();
+</script></body></html>

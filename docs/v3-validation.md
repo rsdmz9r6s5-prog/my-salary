@@ -1,7 +1,25 @@
-# V3 release gate
+# MY SALARY 3.0 검수
 
-- Verify each statutory rate and effective date against official sources before implementation.
-- Add numeric regression tests and browser interaction tests.
-- Check navigation, mobile layout, storage and deletion.
-- Keep ads disabled and avoid transmitting calculator inputs.
-- Do not merge until test results and user review are complete.
+development-v3에서 Codespace를 만들면 전용 미리보기 서버가 시작된다. 포트 목록에서 8765를 연다. 포트 공개 범위는 Private으로 유지한다. 로컬에서는 저장소 루트에서 python3 tests/preview.py 실행 후 http://127.0.0.1:8765/ 로 접속한다. 미리보기에는 계산 페이지와 정적 자산만 복사한다.
+
+## 검수 기준
+
+- 아이폰에서 근무시간을 22:00~06:00, 휴게 60분으로 입력한다. 실근무 7시간이며 입력기가 카드 안에 있어야 한다.
+- 2026년 과세표준 5천만원의 산출세액은 624만원이다. 과세표준 계산 결과는 연도별 실제 납부 기록과 별개다.
+- 통상시급 12,000원, 하루 휴일근로 540분, 그중 야간 120분이면 기본급 외 가산분은 72,000원이다.
+- 세전 퇴직금은 요건 충족, 기준임금 10만원, 근속 730일일 때 600만원이다.
+- 가상 금액으로 연도별 저장·재접속·삭제와 체크리스트 초기화를 확인한다.
+- 정적 검사와 수치 검사는 python3 tests/check-site.py 및 node tests/calculations.cjs로 실행한다. 브라우저 검사는 CI의 Site checks에서 같은 코드로 Chromium과 WebKit을 실행한다.
+
+## 계산 범위와 근거
+
+2026년 12월 4일 기준. 각 계산 화면에서 해당 기관의 원문으로 이동할 수 있다.
+
+| 항목 | 적용 범위 |
+| --- | --- |
+| 근로기준법 제56조 | 제56조 적용 대상의 하루 연장·휴일·야간 가산분. 휴일 8시간 경계와 야간 중복을 반영한다. |
+| 소득세법 제55조 제1항 | 2026년 기본세율 8개 구간. 확정된 과세표준으로 국세 산출세액을 구한다. 월 간이세액표 및 신고용 결정세액은 별도다. |
+| 직장가입자 사회보험 | 국민연금공단, 보건복지부, 고용24의 2026 근로자 요율. 보수 기준이 동일한 일반 직장가입자의 간이 추정값이다. |
+| 퇴직금 | 고용노동부 퇴직금 계산 기준. 사용자가 확인한 지급 요건, 기준임금과 대상 근속일수로 세전 금액을 계산한다. 퇴직연금 DC 계좌잔액과 퇴직소득세는 범위 밖이다. |
+
+개발본은 검색 제외 상태다. 승인 후 별도 운영 반영 시 모든 페이지의 robots 메타와 사이트맵, 공개 주소를 함께 검토한다.

@@ -5,12 +5,12 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
     steps:
       - uses: actions/checkout@v4
       - run: python3 tests/check-site.py
       - run: node tests/calculations.cjs
       - run: npm install --no-save playwright@1.56.1
-      - run: npx playwright install --with-deps chromium webkit
       - run: |
           python3 -m http.server 8765 &
           sleep 2
