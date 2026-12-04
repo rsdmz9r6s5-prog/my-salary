@@ -1,0 +1,4 @@
+function overtime(hours, hourly, multiplier){if(![hours,hourly,multiplier].every(Number.isFinite)||hours<0||hourly<0||multiplier<1)throw new RangeError('invalid');return Math.round(hours*hourly*multiplier)}
+function settlement(paid,due){if(![paid,due].every(Number.isSafeInteger)||paid<0||due<0)throw new RangeError('invalid');return paid-due}
+function withholding(gross,rate){if(!Number.isSafeInteger(gross)||gross<0||!Number.isFinite(rate)||rate<0||rate>100)throw new RangeError('invalid');return Math.round(gross*rate/100)}
+if(typeof module!=='undefined')module.exports={overtime,settlement,withholding};
