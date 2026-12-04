@@ -8,3 +8,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tests/check-site.py
+      - run: node tests/calculations.cjs
