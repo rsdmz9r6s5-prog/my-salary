@@ -11,6 +11,8 @@ root = Path(__file__).resolve().parents[1]
 pages = {}
 route_links = """
 document.addEventListener('click', event => {
+  const anchor = event.target.closest('a[href^="#"]:not([data-page])');
+  if (anchor) { event.preventDefault(); document.getElementById(anchor.hash.slice(1))?.scrollIntoView(); return; }
   const link = event.target.closest('a[data-page]');
   if (link) {
     event.preventDefault();

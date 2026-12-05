@@ -15,14 +15,15 @@ async function testWidth(browser, width) {
   const output = async (id, pattern) => assert.match(await page.locator('#' + id).innerText(), pattern);
   for (const path of paths) {
     assert.equal((await goto(path)).status(), 200, path);
-    const fits = await page.evaluate(() => {
-      if (document.documentElement.scrollWidth > innerWidth + 1) return false;
+    const fits = await page.evaluate(expectedWidth => {
+      if (document.documentElement.scrollWidth > expectedWidth + 1 || Math.abs(innerWidth - expectedWidth) > 1) return false;
       return [...document.querySelectorAll('input,select')].every(el => {
         const r = el.getBoundingClientRect();
         const container = (el.closest('section') || el.closest('main')).getBoundingClientRect();
-        return r.left >= container.left && r.right <= container.right + 1;
+        const label = el.closest('label')?.getBoundingClientRect() || container;
+        return r.left >= container.left - 1 && r.right <= container.right + 1 && r.left >= label.left - 1 && r.right <= label.right + 1;
       });
-    });
+    }, width);
     assert.ok(fits, path + ' at ' + width);
   }
   await goto('');
