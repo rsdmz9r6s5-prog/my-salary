@@ -10,6 +10,11 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 tests/check-site.py
       - run: node tests/calculations.cjs
+      - run: python3 tests/prepare-release.py /tmp/my-salary-production
+      - run: |
+          cp -r tests /tmp/my-salary-production/tests
+          python3 /tmp/my-salary-production/tests/check-site.py
+          node /tmp/my-salary-production/tests/calculations.cjs
       - run: npm install --no-save playwright@1.56.1
       - run: |
           python3 tests/build-review.py /tmp/my-salary-review.html

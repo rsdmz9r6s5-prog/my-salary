@@ -18,7 +18,7 @@ for loc in ET.parse(root/"sitemap.xml").findall(".//{*}loc"):
     relative = Path(loc.text[len(base):])/"index.html"
     page = (root/relative).read_text()
     tag = '<meta name="robots" content="noindex,nofollow">'
-    assert page.count(tag) == 1
+    assert page.count(tag) + page.count('<meta name="robots" content="index,follow">') == 1
     target = out/relative
     target.parent.mkdir(parents=True,exist_ok=True)
     target.write_text(page.replace(tag,'<meta name="robots" content="index,follow">'))

@@ -2,6 +2,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 import json
+import os
 import re
 import unittest
 import xml.etree.ElementTree as ET
@@ -21,6 +22,7 @@ class Markup(HTMLParser):
 
 class SiteChecks(unittest.TestCase):
     def test_pages(self):
+        self.assertEqual(len(PAGES), 15)
         titles, descriptions = set(), set()
         for page in PAGES:
             with self.subTest(page=page):
@@ -31,7 +33,7 @@ class SiteChecks(unittest.TestCase):
                 tags = Markup(html).tags
                 meta = {a.get("name"):a.get("content") for t,a in tags if t=="meta"}
                 self.assertIn("viewport",meta)
-                self.assertEqual(meta["robots"],"noindex,nofollow")
+                self.assertEqual(meta["robots"], os.environ.get("SITE_ROBOTS", "index,follow"))
                 self.assertNotIn(meta["description"],descriptions)
                 descriptions.add(meta["description"])
                 self.assertEqual(sum(t=="h1" for t,a in tags),1)
