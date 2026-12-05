@@ -63,6 +63,10 @@ async function testWidth(browser, width) {
   await page.click('#clear');
   await page.reload();
   assert.equal(await page.inputValue('#paid'), '');
+  await page.evaluate(() => localStorage.setItem('my-salary-tax-2026','{broken'));
+  await page.reload();
+  await output('status',/읽을 수 없습니다/);
+  await page.click('#clear');
   await goto('tax-checklist/');
   const box = page.locator('input[type=checkbox]').first();
   await box.check();
@@ -77,6 +81,11 @@ async function testWidth(browser, width) {
   await outputFor('[data-tool=payroll] output', /확인/);
   await page.locator('[data-tool=payroll] .actions button').last().click();
   await outputFor('[data-tool=payroll] output', /74,350원/);
+  await page.selectOption('#salaryPeriod','12');
+  await fill('grossPay','38400000');
+  await outputFor('[data-tool=payroll] output',/74,350원/);
+  await page.locator('[data-tool=payroll] .actions button').first().click();
+  await page.waitForFunction(() => /복사|선택/.test(document.querySelector('[data-tool=payroll] .actions [role=status]').textContent));
   await goto('convert/');
   await outputFor('[data-tool=minimum] output', /기준 충족/);
   await page.selectOption('#yearMin','2027');

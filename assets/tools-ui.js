@@ -50,11 +50,15 @@
       target.setUTCDate(Math.min(date.getUTCDate(),target.getUTCDate()));
       const first = Math.max(start,target.getTime()/86400000);
       const days = end - start;
-      const average = n('earnings') / (end-first);
-      const result = '계속근로 '+days+'일 · 평균임금 산정기간 '+(end-first)+'일\n1일 평균임금 '
+      const period = field('verifiedDays').value ? n('verifiedDays') : end - first;
+      if (period > days) throw new RangeError('산정 총일수가 근속기간보다 깁니다.');
+      const average = n('earnings') / period;
+      const result = '계속근로 '+days+'일 · 평균임금 산정기간 '+period+'일\n1일 평균임금 '
         + average.toLocaleString('ko-KR',{maximumFractionDigits:2})+'원';
       if (!field('retireOk').checked || days < 365) return result+'\n퇴직금 추정은 지급 요건 충족 확인 후 제공됩니다.';
-      return result+'\n세전 퇴직금 추정 '+won(Math.max(average,n('ordinaryDay'))*30*days/365);
+      const estimate = Math.round(Math.max(average,n('ordinaryDay'))*30*days/365);
+      if (!Number.isSafeInteger(estimate)) throw new RangeError('금액과 근속기간을 확인하세요.');
+      return result+'\n세전 퇴직금 추정 '+won(estimate);
     },
     weeklyPay() {
       const rest = field('attendance').checked && n('scheduled') >= 15 ? n('scheduled')/5*n('hourly') : 0;

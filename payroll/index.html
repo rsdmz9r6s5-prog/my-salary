@@ -5,8 +5,8 @@
 <section data-tool="payroll"><h2>월 급여명세 추정</h2><p>2026년 12월 지급 일반 상용근로자 기준입니다. 가입·감면 예외가 없는 직장가입자의 월세전액과 보험 신고 기준을 입력하세요. 산재보험은 차감하지 않습니다.</p>
 <div class="form-grid">
 <label>세전 급여 단위<select id="salaryPeriod"><option value="1">월급</option><option value="12">연봉 (12회 균등 지급)</option></select></label><label>세전 급여 (원)<input type="number" id="grossPay" min="0" max="1000000000000" step="1" inputmode="numeric" value="3200000" required></label>
-<label>확인한 비과세 급여 (원)<input type="number" id="exempt" min="0" max="1000000000000" step="1" inputmode="numeric" value="200000" required></label>
-<label>공통 보험 기준 보수 (원)<input type="number" id="insuranceBase" min="0" max="1000000000000" step="1" inputmode="numeric" value="3000000" required></label>
+<label>월 비과세 급여 (해당 학자금 포함, 원)<input type="number" id="exempt" min="0" max="1000000000000" step="1" inputmode="numeric" value="200000" required></label>
+<label>월 공통 보험 기준 보수 (원)<input type="number" id="insuranceBase" min="0" max="1000000000000" step="1" inputmode="numeric" value="3000000" required></label>
 <label>공제대상 가족 수 (본인 포함)<input type="number" id="family" min="1" max="11" step="1" inputmode="numeric" value="1" required></label>
 <label>그중 8~20세 공제대상 자녀 수<input type="number" id="children" min="0" max="10" step="1" inputmode="numeric" value="0" required></label>
 <label>원천징수 비율<select id="percent"><option value="100">100%</option><option value="80">80%</option><option value="120">120%</option></select></label>
