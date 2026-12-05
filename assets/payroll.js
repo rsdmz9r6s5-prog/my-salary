@@ -12,7 +12,10 @@ const payroll = (() => {
     const pensionBase = Math.max(lo, Math.min(hi, Math.floor(base / 1000) * 1000));
     const pension = ten(pensionBase * 475 / 10000);
     const health = ten(Math.min(9183480, Math.max(20160, base * 719 / 10000)) / 2);
-    const care = ten(health * 9448 / 71900);
+    // Art. 9 rounds the ratio before multiplication, starting with the November premium.
+    const care = month >= 11
+      ? ten(health * 1314 / 10000)
+      : ten(health * 9448 / 71900);
     const employment = ten(base * 9 / 1000);
     const employee = pension + health + care + employment;
     const training = ten(base * policy.employerTraining[group] / 10000);

@@ -50,3 +50,13 @@ assert.equal(payroll.credits(55000000,9000000,9000000,0,0,0,0,0,0,0).pension,135
 assert.equal(payroll.credits(55000001,9000000,9000000,0,0,0,0,0,0,0).pension,1080000);
 assert.equal(payroll.credits(40000000,0,0,0,0,0,90000000,0,0,0,2).card,4000000);
 console.log('646 withholding bands, insurance bounds, shifts, units, benefits and credit limits passed');
+
+for (let month = 1; month <= 12; month++) {
+  const fees = payroll.insurance(5000000, month, 0);
+  assert.equal(fees.health, 179750);
+  assert.equal(fees.care, month < 11 ? 23620 : 23610);
+}
+const octoberFees = payroll.insurance(5000000, 10, 0);
+const novemberFees = payroll.insurance(5000000, 11, 0);
+assert.equal(octoberFees.employee - novemberFees.employee, 10);
+assert.equal(octoberFees.employer - novemberFees.employer, 10);

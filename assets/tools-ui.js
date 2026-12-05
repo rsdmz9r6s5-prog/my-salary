@@ -22,7 +22,7 @@
       const annualOrMonthly = n('grossPay');
       const gross = Math.floor(annualOrMonthly / n('salaryPeriod'));
       const tax = payroll.wageTax(wageTable,gross,n('exempt'),n('family'),n('children'),n('percent'));
-      const fees = payroll.insurance(n('insuranceBase'),12,n('group'));
+      const fees = payroll.insurance(n('insuranceBase'),n('insMonth'),n('group'));
       const net = gross - fees.employee - tax.income - tax.local;
       if (net < 0) throw new RangeError('급여와 보험 기준 보수를 확인하세요.');
       return lines([['예상 월 실수령액',net],['연간 단순 환산 (월 1원 미만 차이 제외)',net*12],['월 과세급여',tax.base],

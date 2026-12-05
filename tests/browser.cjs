@@ -39,6 +39,11 @@ async function testWidth(browser, width) {
   await output('out', /107,850원/);
   await output('out', /14,170원/);
   await output('out', /27,000원/);
+  await fill('pay','5000000');
+  await page.selectOption('#insMonth','10');
+  await output('out',/장기요양 23,620원/);
+  await page.selectOption('#insMonth','11');
+  await output('out',/장기요양 23,610원/);
   await goto('pay-tools/');
   await fill('holiday', '540');
   await fill('night', '120');
@@ -78,6 +83,11 @@ async function testWidth(browser, width) {
   assert.equal(await box.isChecked(), false);
   await goto('payroll/');
   await outputFor('[data-tool=payroll] output', /74,350원/);
+  await fill('insuranceBase','5000000');
+  await page.selectOption('#insMonth','10');
+  await outputFor('[data-tool=payroll] output',/장기요양\s+23,620원/);
+  await page.selectOption('#insMonth','11');
+  await outputFor('[data-tool=payroll] output',/장기요양\s+23,610원/);
   await fill('exempt','3300000');
   await outputFor('[data-tool=payroll] output', /확인/);
   await page.locator('[data-tool=payroll] .actions button').last().click();
@@ -132,6 +142,11 @@ async function testWidth(browser, width) {
       await frame.locator('[data-page="payroll/"]').click();
       await frame.locator('#grossPay').fill('3200000');
       assert.match(await frame.locator('[data-tool=payroll] output').innerText(),/74,350원/);
+      await frame.locator('#insuranceBase').fill('5000000');
+      for (const [month,amount] of [['10','23,620원'],['11','23,610원']]) {
+        await frame.locator('#insMonth').selectOption(month);
+        assert.ok((await frame.locator('[data-tool=payroll] output').innerText()).includes(amount));
+      }
       assert.deepEqual(requests,[]);
       await offline.close();
       console.log(engine.name(), 'passed all seven widths');
