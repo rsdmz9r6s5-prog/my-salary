@@ -1,0 +1,5 @@
+# MY SALARY optional analytics
+
+Measurement ID: G-Y5SDH8M51K. Production-only; consent defaults to no collection. No advertising or monetization. Only the public canonical page URL, title and sanitized referrer are explicitly queued as page-view parameters. No calculator values, result text, storage records or user ID are read or queued. The Google tag itself can collect standard device/browser, cookie, and usage metadata. Users can refuse or withdraw in the page's analytics settings. Consent is shared across the MY SALARY pages via its namespaced localStorage key. Private previews and query-bearing URLs do not load the tag.
+
+Before relying on reports, verify in the GA property: enhanced measurement disabled; Google signals disabled; user-provided data collection disabled; no Ads links or additional tag destinations; data retention and privacy disclosures appropriate for actual processing. Review applicable privacy/overseas-transfer requirements before expanding collection. No API secrets are stored here. Automated tests mock the external tag; they do not verify delivery to the real GA property. Real delivery requires the owner's Realtime report.

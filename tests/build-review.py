@@ -40,7 +40,9 @@ for page in [root/"index.html", *sorted(root.glob("*/index.html"))]:
         path = urljoin("/" + route, href).lstrip("/")
         return '<a href="#" data-page="'+path+'">'
     page_text = re.sub(r'<a href="([^"]+)">',internal_link,page_text)
-    page_text = page_text.replace("script-src 'self';","script-src "+" ".join(hashes)+";")
+    page_text = re.sub(r"script-src [^;]+;", "script-src "+" ".join(hashes)+";",page_text)
+    page_text = re.sub(r"connect-src [^;]+;", "connect-src 'none';", page_text)
+    page_text = re.sub(r"img-src [^;]+;", "img-src 'self' data:;", page_text)
     pages[route] = page_text.replace("</body>","<script>"+route_links+"</script></body>")
 # Only the page identifier crosses the frame boundary. Payroll values stay in the child.
 data = json.dumps(pages,ensure_ascii=False).replace("<",r"\u003c")

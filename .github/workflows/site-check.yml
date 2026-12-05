@@ -19,6 +19,7 @@ jobs:
       - run: |
           python3 tests/build-review.py /tmp/my-salary-review.html
           python3 tests/preview.py
+          node tests/analytics.cjs
           TEST_ENGINE=chromium node tests/browser.cjs
           TEST_ENGINE=webkit node tests/browser.cjs
           runuser -u pwuser -- env TEST_ENGINE=firefox node tests/browser.cjs

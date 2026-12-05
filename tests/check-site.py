@@ -39,9 +39,12 @@ class SiteChecks(unittest.TestCase):
                 self.assertEqual(sum(t=="h1" for t,a in tags),1)
                 urls = [a["href"] for t,a in tags if t=="link" and a.get("rel")=="canonical"]
                 self.assertEqual(urls,[BASE+str(page.relative_to(ROOT)).removesuffix("index.html")])
-                self.assertIn("connect-src 'none'",html)
+                self.assertIn("connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;",html)
+                self.assertNotIn("doubleclick.net",html)
+                self.assertNotIn("googlesyndication.com",html)
+                self.assertTrue(any(t=="script" and a.get("src","").endswith("assets/analytics.js") for t,a in tags))
                 self.assertNotIn("adsbygoogle", html)
-                self.assertIn("script-src 'self';",html)
+                self.assertIn("script-src 'self' https://www.googletagmanager.com;",html)
                 self.assertTrue(any(t=="script" and a.get("src") for t,a in tags))
                 for t,a in tags:
                     src = a.get("src") or a.get("href")
