@@ -66,6 +66,7 @@ class SiteChecks(unittest.TestCase):
     def test_sitemap(self):
         urls=[n.text for n in ET.parse(ROOT/"sitemap.xml").findall(".//{*}loc")]
         self.assertCountEqual(urls,[BASE+str(p.relative_to(ROOT)).removesuffix("index.html") for p in PAGES])
+        self.assertEqual((ROOT/"sitemap.txt").read_text(encoding="utf-8").splitlines(), urls)
 
 if __name__ == "__main__":
     unittest.main()

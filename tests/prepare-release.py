@@ -25,3 +25,6 @@ for loc in ET.parse(root/"sitemap.xml").findall(".//{*}loc"):
 for directory in ("assets","config"):
     shutil.copytree(root/directory,out/directory)
 shutil.copy2(root/"sitemap.xml",out)
+
+# Keep the text sitemap synchronized with the canonical XML sitemap.
+(out/"sitemap.txt").write_text("\n".join(loc.text for loc in ET.parse(root/"sitemap.xml").findall(".//{*}loc"))+"\n", encoding="utf-8")
