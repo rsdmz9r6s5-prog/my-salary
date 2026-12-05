@@ -19,12 +19,13 @@
       return (diff >= 0 ? '입력 기준 충족' : '입력 기준 미달') + '\n' + lines([['최저 시급',wage],['필요 월 금액',target],[diff >= 0 ? '기준 초과액' : '부족액',Math.abs(diff)]]);
     },
     payroll() {
-      const gross = n('grossPay');
+      const annualOrMonthly = n('grossPay');
+      const gross = Math.floor(annualOrMonthly / n('salaryPeriod'));
       const tax = payroll.wageTax(wageTable,gross,n('exempt'),n('family'),n('children'),n('percent'));
       const fees = payroll.insurance(n('insuranceBase'),12,n('group'));
       const net = gross - fees.employee - tax.income - tax.local;
       if (net < 0) throw new RangeError('급여와 보험 기준 보수를 확인하세요.');
-      return lines([['예상 월 실수령액',net],['연간 단순 환산',net*12],['월 과세급여',tax.base],
+      return lines([['예상 월 실수령액',net],['연간 단순 환산 (월 1원 미만 차이 제외)',net*12],['월 과세급여',tax.base],
         ['근로소득세',tax.income],['지방소득세',tax.local],['국민연금',fees.pension],['건강보험',fees.health],
         ['장기요양',fees.care],['고용보험',fees.employment],['사업주 보험료 소계 (산재 제외)',fees.employer],
         ['그중 고용안정·직능개발',fees.training]]);

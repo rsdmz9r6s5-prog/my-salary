@@ -114,6 +114,16 @@ async function testWidth(browser, width) {
     const browser = await engine.launch({ executablePath });
     try {
       for (const width of [320, 375, 390, 430, 768, 1024, 1440]) await testWidth(browser, width);
+      const offline = await browser.newPage();
+      const requests = [];
+      offline.on('request',r => { if (/^https?:/.test(r.url())) requests.push(r.url()); });
+      await offline.goto('file:///tmp/my-salary-review.html');
+      const frame = offline.frameLocator('iframe');
+      await frame.locator('[data-page="payroll/"]').click();
+      await frame.locator('#grossPay').fill('3200000');
+      assert.match(await frame.locator('[data-tool=payroll] output').innerText(),/74,350원/);
+      assert.deepEqual(requests,[]);
+      await offline.close();
       console.log(engine.name(), 'passed all seven widths');
     } finally { await browser.close(); }
   }

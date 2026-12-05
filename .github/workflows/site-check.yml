@@ -12,6 +12,8 @@ jobs:
       - run: node tests/calculations.cjs
       - run: npm install --no-save playwright@1.56.1
       - run: |
-          python3 -m http.server 8765 &
-          sleep 2
-          node tests/browser.cjs
+          python3 tests/build-review.py /tmp/my-salary-review.html
+          python3 tests/preview.py
+          TEST_ENGINE=chromium node tests/browser.cjs
+          TEST_ENGINE=webkit node tests/browser.cjs
+          runuser -u pwuser -- env TEST_ENGINE=firefox node tests/browser.cjs
