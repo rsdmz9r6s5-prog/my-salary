@@ -1,10 +1,10 @@
-const { chromium, webkit } = require('playwright');
+const { chromium, webkit, firefox } = require('playwright');
 const assert = require('node:assert/strict');
 const origin = 'http://127.0.0.1:8765';
-const paths = ['', 'salary/', 'salary-compare/', 'hourly-pay/', 'tax/', 'net-pay/', 'insurance/', 'tax-checklist/', 'pay-tools/', 'retirement/'];
+const paths = ['', 'salary/', 'salary-compare/', 'hourly-pay/', 'tax/', 'net-pay/', 'insurance/', 'tax-checklist/', 'pay-tools/', 'retirement/', 'benefits/', 'convert/', 'work/', 'credits/', 'payroll/'];
 
 async function testWidth(browser, width) {
-  const page = await browser.newPage({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await browser.newPage({ viewport: { width, height: 844 }, isMobile: browser.browserType().name() !== "firefox" && width < 768, hasTouch: width < 1024 });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('request', r => {
@@ -71,18 +71,50 @@ async function testWidth(browser, width) {
   await page.click('#reset');
   await page.reload();
   assert.equal(await box.isChecked(), false);
+  await goto('payroll/');
+  await outputFor('[data-tool=payroll] output', /74,350원/);
+  await fill('exempt','3300000');
+  await outputFor('[data-tool=payroll] output', /확인/);
+  await page.locator('[data-tool=payroll] .actions button').last().click();
+  await outputFor('[data-tool=payroll] output', /74,350원/);
+  await goto('convert/');
+  await outputFor('[data-tool=minimum] output', /기준 충족/);
+  await page.selectOption('#yearMin','2027');
+  await outputFor('[data-tool=minimum] output', /79,420원/);
+  await goto('work/');
+  await fill('workDate','2024-02-29');
+  await fill('anchor','2024-03-01');
+  await page.click('#addShift');
+  await output('totals',/주간 8시간 0분\n월간 0시간/);
+  await page.locator('#entries button').click();
+  await output('totals',/주간 0시간/);
+  await goto('benefits/');
+  await fill('hired','2014-10-02');
+  await fill('left','2017-09-16');
+  await fill('earnings','8155000');
+  await outputFor('[data-tool=average] output', /1080일.*92일/);
+  await outputFor('[data-tool=average] output', /88,641/);
+  await page.check('#benefitOk');
+  await outputFor('[data-tool=benefit] output', /66,048원/);
+  await goto('credits/');
+  await fill('pensionSaving','9000000');
+  await fill('irp','4000000');
+  await outputFor('[data-tool=credits] output', /1,350,000원/);
+  await page.locator('a[href="../tax/"]').click();
+  assert.equal(new URL(page.url()).pathname,'/tax/');
+  async function outputFor(selector,pattern) { assert.match(await page.locator(selector).innerText(),pattern); }
   assert.deepEqual(errors, []);
   await page.close();
 }
 
 (async () => {
-  for (const engine of [chromium, webkit]) {
+  for (const engine of [chromium, webkit, firefox]) {
     if (process.env.TEST_ENGINE && process.env.TEST_ENGINE !== engine.name()) continue;
     const executablePath = engine === chromium ? process.env.CHROMIUM_PATH : undefined;
     const browser = await engine.launch({ executablePath });
     try {
-      for (const width of [320, 390, 768]) await testWidth(browser, width);
-      console.log(engine.name(), 'passed at 320, 390 and 768 CSS pixels');
+      for (const width of [320, 375, 390, 430, 768, 1024, 1440]) await testWidth(browser, width);
+      console.log(engine.name(), 'passed all seven widths');
     } finally { await browser.close(); }
   }
 })().catch(error => { console.error(error); process.exit(1); });

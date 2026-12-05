@@ -15,3 +15,20 @@ label:has(input[type=checkbox]) { min-height: 44px; }
 #hours label { display: grid; grid-template-columns: minmax(0,1fr); }
 input[type=time]::-webkit-datetime-edit { padding: 0; min-width: 0; }
 select:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+
+:root { color-scheme: light; --ink:#142d41; --accent:#135b61; --border:#cbd8dc; }
+body { color:var(--ink); background:#f1f5f6; line-height:1.65; word-break:keep-all; }
+header { background:#103745; }
+main { padding-block:1.5rem 3rem; }
+h1 { font-size:clamp(1.75rem,5vw,2.5rem); }
+h2 { font-size:1.25rem; margin-top:0; }
+section { padding:clamp(1rem,3vw,1.6rem); border-color:var(--border); }
+output { background:#e6f3f2; color:#123d40; font-weight:650; line-height:1.75; }
+button, summary { cursor:pointer; }
+button { background:var(--accent); color:white; border:1px solid var(--accent); padding:.5rem .85rem; border-radius:.55rem; }
+.actions { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin-top:.75rem; }
+.actions button { background:white; color:var(--accent); }
+.form-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:.25rem 1rem; }
+.check { align-self:center; }
+details { margin-block:1rem; } summary { padding:.6rem 0; color:var(--accent); }
+@media(min-width:620px) { .form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }

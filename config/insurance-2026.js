@@ -1,1 +1,0 @@
-window.INSURANCE_2026=Object.freeze({pension:475,health:3595,care:1314,employment:90});

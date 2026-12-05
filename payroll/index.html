@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="과세급여·가족 조건으로 월 소득세와 보험료를 추정하고 같은 급여가 12회일 때 연간 실수령액을 비교합니다."><title>급여 실수령액과 원천징수 | MY SALARY</title><link rel="stylesheet" href="../assets/common.css"><link rel="canonical" href="https://rsdmz9r6s5-prog.github.io/my-salary/payroll/"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "급여 실수령액과 원천징수 | MY SALARY", "url": "https://rsdmz9r6s5-prog.github.io/my-salary/payroll/", "inLanguage": "ko"}</script></head>
+<body><main><a href="../">MY SALARY 홈</a>
+<h1>급여 실수령액과 원천징수</h1><p>과세급여·가족 조건으로 월 소득세와 보험료를 추정하고 같은 급여가 12회일 때 연간 실수령액을 비교합니다.</p>
+<section data-tool="payroll"><h2>월 급여명세 추정</h2><p>2026년 12월 지급 일반 상용근로자 기준입니다. 가입·감면 예외가 없는 직장가입자의 월세전액과 보험 신고 기준을 입력하세요. 산재보험은 차감하지 않습니다.</p>
+<div class="form-grid">
+<label>월 급여 (원)<input type="number" id="grossPay" min="0" max="1000000000000" step="1" inputmode="numeric" value="3200000" required></label>
+<label>확인한 비과세 급여 (원)<input type="number" id="exempt" min="0" max="1000000000000" step="1" inputmode="numeric" value="200000" required></label>
+<label>공통 보험 기준 보수 (원)<input type="number" id="insuranceBase" min="0" max="1000000000000" step="1" inputmode="numeric" value="3000000" required></label>
+<label>공제대상 가족 수 (본인 포함)<input type="number" id="family" min="1" max="11" step="1" inputmode="numeric" value="1" required></label>
+<label>그중 8~20세 공제대상 자녀 수<input type="number" id="children" min="0" max="10" step="1" inputmode="numeric" value="0" required></label>
+<label>원천징수 비율<select id="percent"><option value="100">100%</option><option value="80">80%</option><option value="120">120%</option></select></label>
+<label>사업장 구분<select id="group"><option value="0">150인 미만</option><option value="1">150인 이상 우선지원기업</option><option value="2">150~999인 일반기업</option><option value="3">1,000인 이상 일반기업·국가·지자체</option></select></label></div>
+<output aria-live="polite"></output>
+</section>
+<section data-tool="freelance"><h2>인적용역 사업소득 원천징수</h2><p>거주자의 3% 원천징수 대상 인적용역 사업소득 기준입니다. 부가세 제외 지급액 4만원 이상만 지원합니다. 고용관계·기타소득·봉사료는 제외합니다.</p>
+<div class="form-grid">
+<label>지급액 (원)<input type="number" id="business" min="40000" max="1000000000" step="1" inputmode="numeric" value="1000000" required></label></div>
+<output aria-live="polite"></output>
+</section>
+<a href="../net-pay/">실제 명세서 공제로 다시 계산</a> · <a href="https://law.go.kr/LSW/flDownload.do?flSeq=162006783">근로소득 간이세액표 원문</a></main>
+<script src="../config/rules.js"></script>
+<script src="../config/wage-table-2026.js"></script>
+<script src="../assets/payroll.js"></script>
+<script src="../assets/calculations.js"></script>
+<script src="../assets/tools-ui.js"></script>
+<script src="../assets/actions.js"></script></body></html>

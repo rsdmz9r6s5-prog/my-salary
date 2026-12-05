@@ -11,3 +11,42 @@ assert.throws(() => premium(12000,0,0,481));
 assert.equal(retirement(100000,730),6000000);
 assert.throws(() => overtime(1e300,100000,1.5));
 console.log('Tax bands, premiums, retirement and overflow checks passed');
+
+const payroll = require('../assets/payroll.js');
+const table = require('../config/wage-table-2026.js');
+assert.equal(table.length,646);
+for (const [i,row] of table.entries()) {
+  assert.equal(row.length,13);
+  if (i) assert.equal(table[i-1][1],row[0]);
+  for (const family of [1,5,11]) {
+    for (const amount of [row[0]*1000,row[1]*1000-1]) {
+      assert.equal(payroll.wageTax(table,amount,0,family,0,100).income,row[family+1]);
+    }
+  }
+}
+assert.equal(payroll.wageTax(table,3000000,0,3,1,100).income,11110);
+assert.equal(payroll.wageTax(table,3000000,0,3,2,100).income,0);
+assert.throws(()=>payroll.wageTax(table,10000000,0,1,0,100));
+assert.throws(()=>payroll.wageTax(table,10000,10001,1,0,100));
+assert.equal(payroll.insurance(1,6,0).pensionBase,400000);
+assert.equal(payroll.insurance(1,7,0).pensionBase,410000);
+assert.equal(payroll.insurance(9000000,6,0).pensionBase,6370000);
+assert.equal(payroll.insurance(9000000,7,0).pensionBase,6590000);
+assert.equal(payroll.insurance(1,12,0).health,10080);
+assert.equal(payroll.insurance(200000000,12,0).health,4591740);
+assert.equal(payroll.insurance(3000000,12,0).care,14170);
+assert.equal(payroll.shift(1320,360,60),420);
+assert.throws(()=>payroll.shift(1320,360,481));
+assert.throws(()=>payroll.shift(0,10,1.5));
+assert.equal(payroll.day('2024-03-01')-payroll.day('2024-02-28'),2);
+assert.throws(()=>payroll.day('2026-02-29'));
+assert.equal(payroll.units(10320,0,8,48,209)[3],2156880);
+assert.equal(payroll.units(2156880,3,8,48,209)[0],10320);
+assert.equal(payroll.benefits(1000,8,0,0).rate,66048);
+assert.deepEqual(payroll.benefits(200000,8,1,4),{rate:68100,days:270,total:18387000});
+assert.throws(()=>payroll.benefits(200000,0,1,4));
+assert.equal(payroll.credits(40000000,6000000,3000000,0,0,0,10000000,10000000,0,0).card,3000000);
+assert.equal(payroll.credits(55000000,9000000,9000000,0,0,0,0,0,0,0).pension,1350000);
+assert.equal(payroll.credits(55000001,9000000,9000000,0,0,0,0,0,0,0).pension,1080000);
+assert.equal(payroll.credits(40000000,0,0,0,0,0,90000000,0,0,0,2).card,4000000);
+console.log('646 withholding bands, insurance bounds, shifts, units, benefits and credit limits passed');
