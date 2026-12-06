@@ -32,3 +32,17 @@ button { background:var(--accent); color:white; border:1px solid var(--accent); 
 .check { align-self:center; }
 details { margin-block:1rem; } summary { padding:.6rem 0; color:var(--accent); }
 @media(min-width:620px) { .form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* First-visit privacy choice: equally prominent actions, mobile safe area. */
+#analytics-prompt{box-sizing:border-box;width:min(calc(100% - 32px),440px);max-width:calc(100% - 32px);max-height:calc(100% - 40px);max-height:calc(100dvh - 40px);margin:auto;padding:clamp(16px,5vw,26px);border:1px solid var(--border);border-radius:18px;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 70px #102d4133;font-size:14px;line-height:1.6}
+#analytics-prompt::backdrop{background:rgba(16,36,59,.53)}
+#analytics-prompt .consent-brand{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin-bottom:12px}
+#analytics-prompt h2{font-size:clamp(19px,5vw,24px);margin:0 0 12px;line-height:1.35}
+#analytics-prompt p{margin:0 0 12px}
+#analytics-prompt ul{padding-inline-start:20px;margin:12px 0;color:#345263}
+#analytics-prompt li{margin:5px 0;overflow-wrap:anywhere}
+#analytics-prompt details{margin:10px 0 12px;border-top:1px solid var(--border);font-size:13px}
+#analytics-prompt .consent-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding-bottom:env(safe-area-inset-bottom,0px)}
+#analytics-prompt .consent-choices button{width:100%;margin:0;min-height:48px;background:white;color:var(--accent);border:1px solid var(--accent);font-weight:650;font-size:15px}
+#analytics-prompt .consent-choices button:hover{background:#e6f3f2}
+#analytics-prompt.consent-inline{position:static;margin:16px auto;max-height:none}

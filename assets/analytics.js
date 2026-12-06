@@ -76,16 +76,58 @@
   const actions=document.createElement('div');actions.className='actions';
   const yes=document.createElement('button');yes.id='analytics-accept';yes.type='button';yes.textContent='통계 수집 동의';
   const no=document.createElement('button');no.id='analytics-decline';no.type='button';no.textContent='동의하지 않음 / 철회';
+  let prompt = null;
   function reflect(){status.textContent=choice==='yes'?'현재 선택: 통계 수집 동의':choice==='no'?'현재 선택: 수집 거부':'현재 선택: 미동의 (수집하지 않음)';}
   function choose(value) {
     choice=value;
     try {localStorage.setItem(key,value);} catch {}
     if(value==='yes')start();else stop();
     reflect();
+    panel.open = false;
+    if (prompt) {
+      if (prompt.open && typeof prompt.close === 'function') prompt.close();
+      prompt.remove();
+      prompt = null;
+      document.querySelector('h1')?.setAttribute('tabindex','-1');
+      document.querySelector('h1')?.focus({preventScroll:true});
+    }
   }
   yes.onclick=()=>choose('yes');no.onclick=()=>choose('no');
   actions.append(yes,no);panel.append(summary,notice,link,status,actions);
   (document.querySelector('main')||document.body).append(panel);
   reflect();
   if(choice==='yes')start();
+  else if(choice!=='no') {
+    const modal = document.createElement('dialog');
+    modal.id='analytics-prompt';
+    modal.setAttribute('aria-labelledby','analytics-prompt-title');
+    modal.setAttribute('aria-describedby','analytics-prompt-description');
+    const brand=document.createElement('div');
+    brand.className='consent-brand';brand.textContent='MY SALARY · 개인정보 보호';
+    const heading=document.createElement('h2');
+    heading.id='analytics-prompt-title';heading.textContent='방문 통계 수집에 동의하시겠어요?';
+    const description=document.createElement('p');
+    description.id='analytics-prompt-description';
+    description.textContent='서비스 개선을 위해 방문 통계를 사용합니다. 동의 여부와 관계없이 모든 계산기를 무료로 이용할 수 있습니다.';
+    const list=document.createElement('ul');
+    for(const item of ['수집: 방문 페이지, 유입 사이트, 기기·브라우저 정보 및 쿠키 식별자','급여·세금 입력값과 계산 결과는 분석 이벤트에 포함하지 않음','Google Analytics(Google LLC)에서 처리하며 국외에서 처리될 수 있음','광고 및 맞춤 광고 미사용']) {
+      const li=document.createElement('li');li.textContent=item;list.append(li);
+    }
+    const more=document.createElement('details');
+    const moreTitle=document.createElement('summary');moreTitle.textContent='수집 및 철회 안내';
+    more.append(moreTitle,notice.cloneNode(true),link.cloneNode(true));
+    const choices=document.createElement('div');choices.className='consent-choices';
+    const accept=document.createElement('button');accept.type='button';accept.id='analytics-prompt-accept';accept.textContent='동의하고 시작하기';
+    const decline=document.createElement('button');decline.type='button';decline.id='analytics-prompt-decline';decline.textContent='동의 없이 시작하기';
+    accept.onclick=()=>choose('yes');decline.onclick=()=>choose('no');
+    choices.append(accept,decline);
+    modal.append(brand,heading,description,list,more,choices);
+    prompt=modal;
+    modal.addEventListener('cancel',event=>{event.preventDefault();choose('no');});
+    document.body.append(modal);
+    if(typeof modal.showModal==='function') {
+      try {modal.showModal();} catch {modal.setAttribute('open','');modal.classList.add('consent-inline');}
+    } else {modal.setAttribute('open','');modal.classList.add('consent-inline');}
+    heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});
+  }
 })();
