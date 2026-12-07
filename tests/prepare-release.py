@@ -26,3 +26,6 @@ for relative in files():
         shutil.copy2(source,target)
 for route in ROUTES:
     assert (out/route/"index.html").is_file(), route
+
+from offline_cache import refresh
+refresh(out)

@@ -88,7 +88,17 @@
     const selected = choice === 'yes' ? '수집 동의' : choice === 'no' ? '수집 거부' : '미동의';
     status.textContent = privatePreview ? '검수 환경 · 외부 전송 꺼짐 · 선택: '+selected : '방문 통계: '+selected;
   }
+  function dismissPrompt() {
+    const dialog=document.getElementById('analytics-prompt');
+    if (!dialog) return;
+    if (dialog.open && typeof dialog.close==='function') dialog.close();
+    dialog.remove();
+    const heading=document.querySelector('h1');
+    heading?.setAttribute('tabindex','-1');
+    heading?.focus({preventScroll:true});
+  }
   function choose(value) {
+    dismissPrompt();
     try {
       localStorage.setItem(key,value);
       if (!privatePreview && value === 'no') localStorage.removeItem(legacyKey);
@@ -123,6 +133,7 @@
   }
   function synchronize() {
     const next = readChoice();
+    if (next !== null) dismissPrompt();
     if (next !== choice) {
       choice = next;
       if (choice === 'yes') start(); else stop();
@@ -134,4 +145,39 @@
   });
   addEventListener('pageshow',synchronize);
   synchronize();
+  if (deployed && choice===null) {
+    const modal = document.createElement('dialog');
+    modal.id='analytics-prompt';
+    modal.setAttribute('aria-labelledby','analytics-prompt-title');
+    modal.setAttribute('aria-describedby','analytics-prompt-description');
+    const brand=document.createElement('div');
+    brand.className='consent-brand';brand.textContent='MY · 개인정보 보호';
+    const heading=document.createElement('h2');
+    heading.id='analytics-prompt-title';heading.textContent='방문 통계 수집에 동의하시겠어요?';
+    const description=document.createElement('p');
+    description.id='analytics-prompt-description';
+    description.textContent='서비스 개선을 위해 방문 통계를 사용합니다. 동의 여부와 관계없이 모든 도구를 무료로 이용할 수 있습니다.';
+    const list=document.createElement('ul');
+    for(const item of ['수집: 방문 페이지, 유입 사이트, 기기·브라우저 정보 및 쿠키 식별자','급여·세금 입력값, 금융 기록, 일기와 계산 결과는 분석 이벤트에 포함하지 않음','Google Analytics(Google LLC)에서 처리하며 국외에서 처리될 수 있음','광고 및 맞춤 광고 미사용']) {
+      const li=document.createElement('li');li.textContent=item;list.append(li);
+    }
+    const more=document.createElement('details');
+    const moreTitle=document.createElement('summary');moreTitle.textContent='수집 및 철회 안내';
+    const details=document.createElement('p');
+    details.textContent='동의는 선택 사항이며 환경 설정에서 언제든 철회할 수 있습니다.';
+    more.append(moreTitle,details);
+    const choices=document.createElement('div');choices.className='consent-choices';
+    const accept=document.createElement('button');accept.type='button';accept.id='analytics-prompt-accept';accept.textContent='동의하고 시작하기';
+    const decline=document.createElement('button');decline.type='button';decline.id='analytics-prompt-decline';decline.textContent='동의 없이 시작하기';
+    accept.onclick=()=>choose('yes');decline.onclick=()=>choose('no');
+    choices.append(accept,decline);
+    modal.append(brand,heading,description,list,more,choices);
+    
+    modal.addEventListener('cancel',event=>{event.preventDefault();choose('no');});
+    document.body.append(modal);
+    if(typeof modal.showModal==='function') {
+      try {modal.showModal();} catch {modal.setAttribute('open','');modal.classList.add('consent-inline');}
+    } else {modal.setAttribute('open','');modal.classList.add('consent-inline');}
+    heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});
+  }
 })();

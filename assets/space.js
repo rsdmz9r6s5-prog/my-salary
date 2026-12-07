@@ -10,6 +10,6 @@ theme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',the
 function render(){for(const k of ['favorites','recent']){const el=document.getElementById(k);if(!el)continue;el.replaceChildren();const list=get(k);if(!list.length)el.textContent=k==='favorites'?'공간에서 별표를 누르면 여기에 모여요.':'사용한 도구가 여기에 표시돼요.';for(const slug of list){const a=document.createElement('a');a.className='shortcut';a.href=base+slug+'/';a.textContent=names[slug];el.append(a)}}for(const b of document.querySelectorAll('[data-pin]')){const yes=get('favorites').includes(b.dataset.pin);b.textContent=yes?'★':'☆';b.setAttribute('aria-pressed',yes)}}
 if(Object.hasOwn(names,route))save('recent',[route,...get('recent').filter(x=>x!==route)].slice(0,5));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(!b)return;const slug=b.dataset.pin,list=get('favorites');save('favorites',list.includes(slug)?list.filter(x=>x!==slug):[...list,slug]);render()});window.addEventListener('pageshow',render);render();
-const date=document.getElementById('today');if(date)date.textContent=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long'}).format(new Date());
+const date=document.getElementById('today');if(!route && date)date.textContent=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long'}).format(new Date());
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !document.documentElement.hasAttribute('data-review-route'))navigator.serviceWorker.register(base+'sw.js').catch(()=>{});
 })();

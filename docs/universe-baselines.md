@@ -10,3 +10,5 @@
 | my-portfolio-app | [d8ac5696bb53b1b352cb0e9e2a24f704112bf69f](https://github.com/rsdmz9r6s5-prog/my-portfolio-app/commit/d8ac5696bb53b1b352cb0e9e2a24f704112bf69f) |
 | my-routine-app | [7d442131b3d2fdf84bc2f5b3945aba35e8cd81b8](https://github.com/rsdmz9r6s5-prog/my-routine-app/commit/7d442131b3d2fdf84bc2f5b3945aba35e8cd81b8) |
 | my-salary | [d05fdf5de8a81c80eac6a6e3d8e3fe19a8edf364](https://github.com/rsdmz9r6s5-prog/my-salary/commit/d05fdf5de8a81c80eac6a6e3d8e3fe19a8edf364) |
+
+2026-12-07 원격 main 8개를 다시 가져왔다. 급여 저장소의 최신 기준은 f8e6e65492cb7a5628e801c612034546e307d146이며 첫 방문 통계 선택창을 통합본에 반영했다. 포트폴리오는 2a8b53bb0948e2739371868aed028f42ea0eb2e4이며 변경된 quotes.json을 반영했다. 나머지 여섯 저장소는 위 표와 일치했다. 별도 백업 압축 파일에는 여덟 기준점의 Git 이력이 들어 있다.

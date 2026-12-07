@@ -11,6 +11,7 @@ jobs:
         with:
           persist-credentials: false
       - run: node tests/universe-data.cjs
+      - run: node tests/routine.cjs
       - run: npm install --no-save playwright@1.56.1
       - run: |
           mkdir -p /tmp/universe-qa

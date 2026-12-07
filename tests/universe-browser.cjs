@@ -91,6 +91,86 @@ async function recordLifecycle(page, service, value) {
   assert.ok(!(await page.locator('#list').innerText()).includes(title), service + ' delete');
 }
 
+async function personalSpaces(page) {
+  await page.goto(url('finance'));
+  await page.locator('[data-pin="budget"]').click();
+  await page.goto(url(''));
+  assert.match(await page.locator('#favorites').innerText(), /가계부/);
+  await page.locator('#favorites a').click();
+  await page.locator('[data-click-id="b3"]').click();
+  await page.locator('#amount').fill('1200');
+  await page.locator('#memo').fill('가상 거래');
+  await page.locator('#submitBtn').click();
+  await page.reload();
+  await page.locator('[data-click-id="b3"]').click();
+  assert.match(await page.locator('#transactions').innerText(), /가상 거래/);
+  await page.goto(url('routine'));
+  await page.locator('[data-tab="manage"]').click();
+  await page.locator('#name').fill('가상 습관');
+  await page.locator('#form .primary').click();
+  await page.reload();
+  assert.match(await page.locator('#habits').innerText(), /가상 습관/);
+  await page.goto(url('portfolio'));
+  await page.locator('#krw').fill('20000');
+  await page.locator('#settings button').click();
+  await page.reload();
+  assert.equal(await page.locator('#krw').inputValue(), '20000');
+  await page.goto(url('settings'));
+  await page.locator('#theme').selectOption('dark');
+  await page.reload();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  await page.locator('#scope').selectOption('budget');
+  const download = page.waitForEvent('download');
+  await page.locator('#backup').click();
+  const file = await (await download).path();
+  await page.locator('details').filter({has:page.locator('#erase')}).locator('summary').click();
+  await page.locator('#erase').click();
+  assert.deepEqual(await page.evaluate(()=>UniverseData.exportBackup('budget').services.budget),{});
+  await page.locator('#restore-file').setInputFiles(file);
+  await page.locator('#restore').click();
+  assert.match(await page.evaluate(()=>UniverseData.storage('budget').getItem('myBudgetData')), /가상 거래/);
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === "activated", null, {timeout: 15000});
+
+}
+
+// Use an origin that actually stops serving. WebKit's protocol offline switch may
+// short-circuit a navigation before a service worker gets a fetch event.
+async function offlineNavigation(browser) {
+  const http = require('node:http');
+  const proxy = http.createServer((req, res) => {
+    const upstream = http.get(new URL(req.url, base.origin), reply => {
+      res.writeHead(reply.statusCode, reply.headers);
+      reply.pipe(res);
+    });
+    upstream.on('error', () => res.destroy());
+  });
+  await new Promise(resolve => proxy.listen(0, '127.0.0.1', resolve));
+  const isolated = new URL(base.pathname, 'http://127.0.0.1:' + proxy.address().port);
+  const ctx = await browser.newContext();
+  try {
+    const page = await ctx.newPage();
+    await page.goto(isolated.href);
+    await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+    await page.goto(new URL('budget/', isolated).href);
+    await page.locator('[data-click-id="b3"]').click();
+    await page.locator('#amount').fill('2300');
+    await page.locator('#memo').fill('오프라인 확인');
+    await page.locator('#submitBtn').click();
+    await page.goto(isolated.href);
+    const stopped = new Promise(resolve => proxy.close(resolve));
+    proxy.closeAllConnections();
+    await stopped;
+    await page.locator('a[href="finance/"]').click();
+    await page.locator('a[href="../budget/"]').click();
+    await page.locator('[data-click-id="b3"]').click();
+    assert.match(await page.locator('#transactions').innerText(), /오프라인 확인/);
+  } finally {
+    proxy.closeAllConnections();
+    if (proxy.listening) proxy.close();
+    await ctx.close();
+  }
+}
+
 async function run(engine) {
   const executablePath = engine === chromium ? process.env.CHROMIUM_PATH : undefined;
   const browser = await engine.launch({executablePath});
@@ -100,9 +180,16 @@ async function run(engine) {
         isMobile: engine !== firefox && width < 768, hasTouch:width < 1024});
       const page = await context.newPage();
       monitor(page);
-      for (const path of paths) await inspect(page,path,width);
+      for (const path of paths) {
+        await inspect(page,path,width);
+        if (!path) {
+          await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated',
+            null, {timeout: 30000});
+        }
+      }
       if (width === 390) {
         page.on('dialog',d=>d.accept());
+        await personalSpaces(page);
         for (const [service,value] of [['pay','2'],['focus','25'],['d-day','2027-01-01'],['moment','기쁨']]) {
           await recordLifecycle(page,service,value);
         }
@@ -111,6 +198,7 @@ async function run(engine) {
     }
     const context = await browser.newContext();
     await checkLinks(context.request);
+    await offlineNavigation(browser);
     await context.close();
     assert.deepEqual([...state.errors],[]);
     console.log(engine.name(), paths.length, 'pages ×', widths.length, 'widths, record lifecycles and', state.links.size, 'links passed');
