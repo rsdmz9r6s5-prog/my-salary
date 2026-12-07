@@ -1,4 +1,9 @@
 https://rsdmz9r6s5-prog.github.io/my-salary/
+https://rsdmz9r6s5-prog.github.io/my-salary/finance/
+https://rsdmz9r6s5-prog.github.io/my-salary/productivity/
+https://rsdmz9r6s5-prog.github.io/my-salary/journal/
+https://rsdmz9r6s5-prog.github.io/my-salary/settings/
+https://rsdmz9r6s5-prog.github.io/my-salary/salary-home/
 https://rsdmz9r6s5-prog.github.io/my-salary/salary/
 https://rsdmz9r6s5-prog.github.io/my-salary/salary-compare/
 https://rsdmz9r6s5-prog.github.io/my-salary/hourly-pay/
@@ -13,3 +18,10 @@ https://rsdmz9r6s5-prog.github.io/my-salary/payroll/
 https://rsdmz9r6s5-prog.github.io/my-salary/benefits/
 https://rsdmz9r6s5-prog.github.io/my-salary/credits/
 https://rsdmz9r6s5-prog.github.io/my-salary/work/
+https://rsdmz9r6s5-prog.github.io/my-salary/budget/
+https://rsdmz9r6s5-prog.github.io/my-salary/pay/
+https://rsdmz9r6s5-prog.github.io/my-salary/portfolio/
+https://rsdmz9r6s5-prog.github.io/my-salary/routine/
+https://rsdmz9r6s5-prog.github.io/my-salary/focus/
+https://rsdmz9r6s5-prog.github.io/my-salary/d-day/
+https://rsdmz9r6s5-prog.github.io/my-salary/moment/

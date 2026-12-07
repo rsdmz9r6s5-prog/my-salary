@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; form-action 'none'; object-src 'none'; base-uri 'none'"><meta name="theme-color" content="#174e45"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/my-192.png"><meta property="og:title" content="가계부 | MY"><meta property="og:description" content="거래와 고정지출을 기록하고 이번 달 예산, 저축 목표, 자산을 확인하세요."><meta property="og:url" content="https://rsdmz9r6s5-prog.github.io/my-salary/budget/"><meta property="og:type" content="website"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "가계부 | MY", "url": "https://rsdmz9r6s5-prog.github.io/my-salary/budget/", "inLanguage": "ko"}</script>
+<meta charset="utf-8"><title>가계부 | MY</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<meta name="description" content="거래와 고정지출을 기록하고 이번 달 예산, 저축 목표, 자산을 확인하세요."><link rel="canonical" href="https://rsdmz9r6s5-prog.github.io/my-salary/budget/">
+<link rel="stylesheet" href="../pay/module.css"><link rel="stylesheet" href="./budget.css">
+<link rel="stylesheet" href="../assets/space.css"></head><body data-route="budget"><a class="my-skip" href="#my-content">본문으로 이동</a><header class="mybar"><div><a class="mybrand" aria-label="MY 홈" href="../">MY</a><small>개인 생활 공간</small></div></header><span id="my-content"></span><main class="u-tool" data-service="budget"><h1>가계부</h1><p class="module-intro">거래와 고정지출을 기록하고 이번 달 예산, 저축 목표, 자산을 확인하세요.</p><p id="status" role="status"></p>
+<div class="balance-card">
+  <div class="muted">이번 달 수입 - 지출</div>
+  <div class="balance" id="balance">0원</div>
+  <div class="stats">
+   <div class="stat"><div class="muted">총 수입</div><strong id="income">0원</strong></div>
+   <div class="stat"><div class="muted">총 지출</div><strong id="expense">0원</strong></div>
+  </div>
+ </div>
+
+ <div class="month">
+  <button data-click-id="b0" aria-label="이전 달">‹</button>
+  <span id="monthLabel"></span>
+  <button data-click-id="b1" aria-label="다음 달">›</button>
+ </div>
+
+ <div class="tabs">
+  <button class="tab active" data-click-id="b2" aria-current="page"><span class="nav-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg></span><span>홈</span></button>
+  <button class="tab" data-click-id="b3" aria-current="false"><span class="nav-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg></span><span>거래</span></button>
+  <button class="tab" data-click-id="b4" aria-current="false"><span class="nav-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3a9 9 0 1 0 10 10H11z"/><path d="M14 3v7h7a8 8 0 0 0-7-7z"/></svg></span><span>예산</span></button><button class="tab" data-click-id="b5" aria-current="false"><span class="nav-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18m-5 5h5"/></svg></span><span>자산</span></button><button class="tab" data-click-id="b6" aria-current="false"><span class="nav-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m10 3-1 3-3 1-3 3 2 2-2 2 3 3 3 1 1 3h4l1-3 3-1 3-3-2-2 2-2-3-3-3-1-1-3z"/></svg></span><span>설정</span></button>
+ </div>
+
+ <section id="home" class="section active">
+  <div class="card">
+   <div class="row"><h2 class="card-title">이번 달 사용 가능 예산</h2><span class="pill" id="budgetRate">0% 사용</span></div><strong id="budgetLeft">0원</strong><div class="pace-label"><span>예산 사용</span><span id="paceSpent">—</span></div><div class="progress"><div id="budgetBar"></div></div><div class="pace-label"><span>월 경과</span><span id="paceTime">—</span></div><div class="progress time-track"><div id="timeBar"></div></div><p id="paceMessage" class="pace-message" role="status"></p><div class="pace-daily"><span>내일부터 하루 사용 가능 예산</span><strong id="paceDaily">—</strong><small id="paceDays"></small></div>
+
+  </div>
+
+  <div class="card">
+   <h2 class="card-title">지출 전망</h2><div class="grid2"><div class="metric"><span>일평균 지출</span><strong id="dailySpend">-</strong></div><div class="metric"><span>예상 월말 지출</span><strong id="projectedSpend">-</strong></div><div class="metric"><span>남은 일일 예산</span><strong id="dailyBudget">-</strong></div><div class="metric"><span>전월 지출 차이</span><strong id="expenseDelta">-</strong></div></div><p class="note" id="forecastNote"></p></div>  <div class="card">
+   <h2 class="card-title">소비 분석</h2>
+   <div id="categories"></div>
+   <div class="grid2">
+    <div class="metric"><span>전월 대비 지출</span><strong id="monthChange">-</strong></div>
+    <div class="metric"><span>최대 지출 카테고리</span><strong id="topCategory">-</strong></div>
+    <div class="metric"><span>가장 큰 지출</span><strong id="largestExpense">-</strong></div>
+    <div class="metric"><span>최근 6개월 평균</span><strong id="averageExpense">-</strong></div>
+   </div>
+   <p class="note" id="spendInsight"></p><div id="monthlyTrend"></div>
+  </div>
+
+ </section>
+
+ <section id="manage" class="section">
+  <div class="card" id="transactionForm">
+   <div class="card-title" id="formTitle">새 거래 등록</div>
+   <select id="type" hidden style="display:none"><option value="expense">지출</option><option value="income">수입</option></select><div class="trade-types" role="group" aria-label="거래 유형"><button type="button" id="tradeExpense" data-click-id="b7">지출</button><button type="button" id="tradeIncome" data-click-id="b8">수입</button></div><label for="amount">금액</label><div class="trade-amount"><input id="amount" type="number" inputmode="numeric" min="1" step="1" aria-label="0" placeholder="0"><span>원</span></div>
+   <label for="date">거래 날짜</label>
+   <div class="date-field"><input id="date" type="date"></div>
+   
+   <label for="category">카테고리</label><div id="quickCategories" class="quick-categories"></div><select id="category" data-change-id="b9"></select>
+   <label for="memo">메모 (선택)</label><input id="memo" maxlength="100" aria-label="어디에 사용했나요?" placeholder="어디에 사용했나요?">
+   <button class="primary" data-click-id="b10" id="submitBtn">거래 추가하기</button>
+   <button class="secondary hidden" id="cancelEdit" data-click-id="b11">수정 취소</button>
+  </div>
+
+<div class="card"><h2 class="card-title">거래 검색 및 필터</h2>
+   <input id="searchInput" maxlength="80" aria-label="거래 내용 또는 카테고리 검색" placeholder="거래 내용 또는 카테고리 검색" data-input-id="b12">
+   <div class="grid2">
+    <select aria-label="거래 유형 필터" id="filterType" data-change-id="b13">
+     <option value="all">전체 유형</option><option value="income">수입</option><option value="expense">지출</option>
+    </select>
+    <select aria-label="카테고리 필터" id="filterCategory" data-change-id="b14"><option value="all">전체 카테고리</option></select>
+   </div>
+   <div class="tx-overview"><div class="row"><strong id="txCount">0건</strong><span class="small">순합계 <strong id="filterTotal">0원</strong></span></div><div class="grid2"><div class="metric"><span>수입 합계</span><strong id="txIncome">0원</strong></div><div class="metric"><span>지출 합계</span><strong id="txExpense">0원</strong></div></div></div><p class="note">거래를 누르면 수정·삭제할 수 있어요.</p>
+   <div id="transactions"></div>
+  </div>
+
+  <div class="card">
+   <h2 class="card-title">고정 지출·수입 관리</h2>
+   <p class="note">매월 또는 매주 발생하는 고정 항목을 저장해 두고, 선택한 달에 날짜에 맞춰 거래 내역으로 등록할 수 있어요. 자동 출금 기능은 아니며 등록 버튼을 눌러야 반영됩니다.</p>
+   <div id="repeatFormTitle" class="small">새 고정 항목 등록</div>
+   <select aria-label="고정 항목 유형" id="repeatType"><option value="expense">고정 지출</option><option value="income">고정 수입</option></select>
+   <input id="repeatAmount" type="number" min="1" step="1" aria-label="금액" placeholder="금액">
+   <select aria-label="고정 항목 카테고리" id="repeatCategory"></select>
+   <input id="repeatMemo" maxlength="100" aria-label="항목 내용 (예: 월세, 통신비)" placeholder="항목 내용 (예: 월세, 통신비)">
+   <select aria-label="반복 주기" id="repeatFrequency" data-change-id="b15">
+    <option value="monthly">매월</option><option value="weekly">매주</option>
+   </select>
+   <div id="repeatMonthlySchedule">
+    <label for="repeatDay">매월 거래일</label>
+    <input id="repeatDay" type="number" min="1" max="31" step="1" value="1" aria-label="매월 몇 일 (1~31)" placeholder="매월 몇 일 (1~31)">
+   </div>
+   <div id="repeatWeeklySchedule" class="hidden">
+    <label for="repeatWeekday">반복 요일</label>
+    <select aria-label="반복 요일" id="repeatWeekday">
+     <option value="1">월요일</option><option value="2">화요일</option>
+     <option value="3">수요일</option><option value="4">목요일</option>
+     <option value="5">금요일</option><option value="6">토요일</option>
+     <option value="0">일요일</option>
+    </select>
+   </div>
+   <button class="primary" id="repeatSubmit" data-click-id="b16">고정 항목 저장</button>
+   <button class="secondary hidden" id="repeatCancel" data-click-id="b17">수정 취소</button>
+   <div id="repeatList"></div>
+  </div>
+ </section>
+
+ <section id="plan" class="section"><div class="card"><h2 class="card-title">1. 전체 예산</h2><p class="note">이번 달 지출에 사용할 전체 한도입니다.</p><div class="allocation-hero"><span>월 예산</span><strong id="planTotal">미설정</strong><div class="grid2"><div class="metric"><span>배분한 예산</span><strong id="planAllocated">0원</strong></div><div class="metric"><span id="planRemainingLabel">미배분 예산</span><strong id="planRemaining">—</strong></div></div><div class="progress"><div id="allocationBar"></div></div><p id="allocationNote" class="note"></p></div><details><summary>월 예산 변경</summary>   <input id="budgetInput" type="number" min="0" step="1" aria-label="이번 달 예산" placeholder="이번 달 예산">
+   <button class="primary" data-click-id="b18">예산 저장</button></details></div><div class="card">
+   <h2 class="card-title">2. 카테고리별 배분</h2><p class="note">전체 예산을 용도별로 나누고 사용 현황을 확인하세요.</p><p class="note" id="unallocatedSpend"></p>
+   <select id="categoryBudgetName"></select>
+   <input id="categoryBudgetInput" type="number" min="1" step="1" aria-label="카테고리 예산 금액" placeholder="카테고리 예산 금액">
+   <button class="primary" data-click-id="b19">카테고리 예산 설정</button>
+   <div id="categoryBudgets"></div>
+  </div>
+
+<div class="card"><h2 class="card-title">3. 소비 목표</h2><p class="note">전체 예산과 별도로 실제 지출을 줄이기 위한 선택 목표입니다.</p>
+   <div class="grid2">
+    <div class="metric"><span>현재 지출</span><strong id="goalSpent">0원</strong></div>
+    <div class="metric"><span>목표까지 남은 금액</span><strong id="goalLeft">미설정</strong></div>
+   </div>
+   <div class="progress"><div id="goalBar"></div></div>
+   <div id="goalStatus" class="goal-status">소비 목표를 설정해 보세요.</div>
+   <input id="goalInput" type="number" min="1" step="1" aria-label="월 소비 목표 금액" placeholder="월 소비 목표 금액">
+   <button class="primary" data-click-id="b20">소비 목표 저장</button>
+  </div>
+
+  </section><section id="assets" class="section">
+  <div class="card">
+   <h2 class="card-title">나의 순자산</h2><div class="wealth-main"><span>자산에서 부채를 뺀 금액</span><strong id="netWorth">0원</strong></div>
+   <div class="grid2">
+    <div class="metric"><span>총 자산</span><strong id="totalAssets">0원</strong></div>
+    <div class="metric"><span>총 부채</span><strong id="totalDebts">0원</strong></div>
+   </div>
+   <div class="wealth-legend"><span>자산</span><span>부채</span></div><div class="wealth-track"><div id="wealthAssets"></div><div id="wealthDebts"></div></div><p class="note" id="wealthNote"></p>
+  </div>
+  <div class="card">
+   <h2 class="card-title">자산 및 부채 구성</h2><div id="assetList"></div><details><summary>자산·부채 추가</summary>
+   <select aria-label="자산 또는 부채" id="assetType"><option value="asset">자산</option><option value="debt">부채</option></select>
+   <input id="assetName" maxlength="40" aria-label="항목 이름 (예: 예금, 적금, 대출)" placeholder="항목 이름 (예: 예금, 적금, 대출)">
+   <input id="assetAmount" type="number" min="0" step="1" aria-label="금액" placeholder="금액">
+   <button class="primary" data-click-id="b21">항목 추가</button>
+   </details>
+  </div>
+  <div class="card">
+   <h2 class="card-title">저축 목표</h2><p class="note">저축 목표는 별도 기록이며 순자산에 자동 합산되지 않습니다.</p><div id="savingGoals"></div><details><summary>새 저축 목표 만들기</summary>
+   <input id="savingName" maxlength="40" aria-label="목표 이름 (예: 여행 자금)" placeholder="목표 이름 (예: 여행 자금)">
+   <input id="savingTarget" type="number" min="1" step="1" aria-label="목표 금액" placeholder="목표 금액">
+   <label for="savingDeadline">목표 날짜 (선택)</label><input id="savingDeadline" type="date"><input id="savingCurrent" type="number" min="0" step="1" aria-label="처음 모은 금액 (선택)" placeholder="처음 모은 금액 (선택)">
+   <p class="note">목표를 만든 뒤에는 저축할 때마다 금액을 추가할 수 있어요.</p>
+   <button class="primary" data-click-id="b22">저축 목표 추가</button>
+   </details>
+  </div>
+ </section><section id="settings" class="section">
+<div class="card"><h2 class="card-title">개인화</h2><details><summary>사용자 카테고리 관리</summary><input id="customCategory" maxlength="20" aria-label="새 카테고리 이름" placeholder="새 카테고리 이름"><button class="secondary" data-click-id="b23">카테고리 추가</button><div id="customCategoryList"></div></details></div>
+<div class="card"><h2 class="card-title">데이터 보호</h2><div class="storage-info"><strong>이 기기에 저장 중</strong><p class="note">계정 로그인, 자동 동기화, 은행 연동은 제공하지 않습니다. 기기를 바꾸거나 브라우저 데이터를 삭제하기 전에 백업하세요.</p></div><button class="primary" data-click-id="b24">전체 데이터 백업 (JSON)</button><p class="note">거래, 예산, 목표, 자산, 고정 항목 등을 복원할 수 있는 파일입니다.</p><button class="secondary" data-click-id="b25">거래 내역 내보내기 (CSV)</button><p class="note">스프레드시트에서 거래를 확인할 때 사용합니다. 전체 복원용 파일은 아닙니다.</p></div>
+<div class="card"><h2 class="card-title">데이터 복구</h2><p class="note" id="snapshotStatus"></p><button class="secondary" data-click-id="b26">직전 저장 상태 복구</button><input class="file-input" type="file" id="backupFile" accept=".json,application/json" data-change-id="b27"><button class="secondary" data-click-id="b28">백업 파일 복원</button><p class="note">복원하면 현재 데이터가 선택한 백업 내용으로 교체됩니다. 먼저 현재 데이터를 백업하는 것을 권장합니다.</p></div>
+<div class="card"><h2 class="card-title">앱 정보</h2><div class="settings-links"><a href="../settings/">통합 설정 · 개인정보 및 설치 안내</a></div></div>
+<div class="card"><details><summary>데이터 초기화</summary><p class="note">모든 기록을 삭제하는 기능입니다. 중요한 데이터는 먼저 백업하세요.</p><button class="danger-btn" data-click-id="b29">전체 데이터 초기화</button></details></div>
+</section>
+
+  
+ 
+
+</main><script src="../assets/universe-data.js"></script><script src="./app.js"></script><script src="../assets/analytics.js"></script><nav class="mytabs" id="my-navigation" aria-label="공간 이동"><div><a href="../">홈</a><a aria-current="page" href="../finance/">금융</a><a href="../productivity/">성장</a><a href="../journal/">기록</a><a href="../settings/">설정</a></div></nav><p role="status" id="my-feedback"></p><script src="../assets/space.js"></script></body></html>

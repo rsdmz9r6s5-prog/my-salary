@@ -7,6 +7,7 @@ import mimetypes
 import subprocess
 import sys
 import time
+from site_files import public_path
 
 ROOT = Path(__file__).resolve().parents[1]
 PORT = 8765
@@ -26,10 +27,7 @@ class Preview(BaseHTTPRequestHandler):
         if not path.is_relative_to(ROOT):
             self.send_error(404)
             return
-        parts = path.relative_to(ROOT).parts
-        page = len(parts) <= 2 and parts[-1] == "index.html" and not parts[0].startswith(".")
-        asset = len(parts) == 2 and parts[0] in ("assets", "config") and path.suffix in (".js", ".css")
-        if not ((page or asset) and path.is_file()):
+        if not (public_path(path.relative_to(ROOT)) and path.is_file()):
             self.send_error(404)
             return
         data = path.read_bytes()
@@ -38,7 +36,7 @@ class Preview(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Robots-Tag", "noindex, nofollow")
-        self.send_header("X-My-Salary-Review", "3")
+        self.send_header("X-My-Universe-Review", "1")
         self.end_headers()
         if body:
             self.wfile.write(data)
@@ -48,7 +46,7 @@ def running():
     try:
         conn.request("HEAD", "/")
         response = conn.getresponse()
-        if response.getheader("X-My-Salary-Review") != "3":
+        if response.getheader("X-My-Universe-Review") != "1":
             raise RuntimeError("8765 포트를 다른 서버가 사용합니다. 기존 서버를 종료하고 다시 실행하세요.")
         return response.status == 200
     except ConnectionRefusedError:

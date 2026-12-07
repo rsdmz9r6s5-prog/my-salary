@@ -13,7 +13,7 @@ jobs:
       - run: python3 tests/prepare-release.py /tmp/my-salary-production
       - run: |
           cp -r tests /tmp/my-salary-production/tests
-          python3 /tmp/my-salary-production/tests/check-site.py
+          SITE_ROBOTS=index,follow python3 /tmp/my-salary-production/tests/check-site.py
           node /tmp/my-salary-production/tests/calculations.cjs
       - run: npm install --no-save playwright@1.56.1
       - run: |

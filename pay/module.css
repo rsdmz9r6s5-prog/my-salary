@@ -1,0 +1,57 @@
+.u-tool {
+  --surface:var(--surface-color,#fff);
+  --ink:var(--text-color,#252e2c);
+  --subtle:var(--text-secondary,#56645f);
+  --line:var(--border-color,#cdd6d1);
+  --field:var(--surface-color,#fff);
+  --brand:var(--accent-color,#215e50);
+  --wash:#eff5f1;
+  width:min(100%,48rem); margin-inline:auto; padding:1rem clamp(.75rem,4vw,2rem) 5rem;
+  color:var(--ink); font: 1rem/1.55 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+[data-theme=dark] .u-tool,.dark .u-tool {
+  --ink:#edf2ef;--subtle:#bfcec6;--line:#52625b;--field:#24342d;--surface:#1b2b24;--wash:#263c31;--brand:#aad8bf;
+}
+.u-tool *, .u-tool *::before,.u-tool *::after{box-sizing:border-box}
+.u-tool section,.u-tool article,.u-tool details,.u-tool form,.u-tool label,.u-tool nav,.u-tool div{min-width:0;max-width:100%}
+.u-tool section,.u-tool .card {margin:1rem 0;padding:clamp(1rem,3vw,1.5rem);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:.65rem}
+.u-tool h1,.u-tool h2,.u-tool h3 {line-height:1.25;letter-spacing:-.035em}
+.u-tool h1 {font-size:clamp(2rem,5vw,2.75rem);margin:.75rem 0 .25rem}
+.u-tool h2 {font-size:1.25rem;margin:.125rem 0 .75rem}
+.u-tool p {margin:.5rem 0}
+.u-tool .module-intro,.u-tool small {color:var(--subtle)}
+.u-tool label {display:block;font-weight:550;margin:.625rem 0;}
+.u-tool input:not([type=checkbox]),.u-tool select,.u-tool textarea {display:block;min-height:44px;width:100%;max-width:100%;min-width:0;font:inherit;font-size:16px;padding:.55rem .75rem;margin:.25rem 0 .75rem;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:.45rem}
+.u-tool input[type=date],.u-tool input[type=time]{appearance:none;-webkit-appearance:none;inline-size:100%;min-inline-size:0;text-align:left}
+.u-tool input::-webkit-date-and-time-value{text-align:left}
+.u-tool input[type=checkbox]{inline-size:1.1rem;block-size:1.1rem}
+.u-tool button,.u-tool summary,.u-tool a{cursor:pointer}
+.u-tool button{min-height:44px;font:inherit;font-weight:600;line-height:1.35;padding:.5rem .75rem;margin:.125rem .125rem .125rem 0;border:1px solid var(--line);color:var(--ink);background:var(--field);border-radius:.4rem}
+.u-tool button:disabled{opacity:.55;cursor:default}
+.u-tool button[type=submit],.u-tool #start,.u-tool button.primary{background:var(--brand);color:var(--surface);border-color:var(--brand)}
+.u-tool a,.u-tool summary {color:var(--brand);min-height:44px;}
+.u-tool summary{padding:.5rem 0;font-weight:650}
+.u-tool .module-clock {font-size:clamp(2rem,12vw,4rem);letter-spacing:-.06em;font-weight:600}
+.u-tool .module-summary{background:var(--wash);color:var(--ink);border:0}
+.u-tool #summary,.u-tool #total{display:block;font-size:1.4rem;font-weight:650}
+.u-tool #status:empty,.u-tool #result:empty{display:none}
+.u-tool #status:not(:empty),.u-tool #result:not(:empty){padding:.5rem .75rem;background:var(--wash);border-left:3px solid var(--brand);margin:.5rem 0}
+.u-tool textarea{resize:vertical;min-height:6rem}
+.u-tool #report{min-height:9rem}
+.u-tool #list article,.u-tool #list .item,.u-tool #manageList article,.u-tool #habits article {border-top:1px solid var(--line);padding:.75rem 0}
+.u-tool #list p{white-space:pre-wrap}
+.u-tool .grid,.u-tool .line {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.u-tool #nav{display:flex;flex-wrap:wrap;gap:.25rem}
+.u-tool #nav [aria-current=true]{background:var(--brand);color:var(--surface)}
+.u-tool .line{display:flex;align-items:center;justify-content:space-between}
+.u-tool .heat {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.u-tool .heat button{padding:0;min-height:42px;min-width:0;margin:0}
+.u-tool .heat [data-level="2"]{background:var(--brand);color:var(--surface)}
+.u-tool .heat [data-level="1"]{background:var(--wash)}
+.u-tool .weeklyRow {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.5rem;margin:.375rem 0}
+.u-tool .weeklyTrack,.u-tool .weeklyFill{height:.5rem;background:var(--wash)}
+.u-tool .weeklyFill{background:var(--brand)}
+.u-tool progress{width:100%;accent-color:var(--brand)}
+.u-tool [hidden]{display:none!important}
+@media(max-width:374px){.u-tool .grid{grid-template-columns:minmax(0,1fr)}}

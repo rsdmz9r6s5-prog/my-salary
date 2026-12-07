@@ -1,0 +1,22 @@
+name: MY UNIVERSE browser checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node tests/universe-data.cjs
+      - run: npm install --no-save playwright@1.56.1
+      - run: |
+          mkdir -p /tmp/universe-qa
+          ln -s "$GITHUB_WORKSPACE" /tmp/universe-qa/my-salary
+          python3 -m http.server 8876 --bind 127.0.0.1 --directory /tmp/universe-qa >/tmp/universe-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          TEST_ENGINE=chromium node tests/universe-browser.cjs
+          TEST_ENGINE=webkit node tests/universe-browser.cjs
+          runuser -u pwuser -- env TEST_ENGINE=firefox node tests/universe-browser.cjs

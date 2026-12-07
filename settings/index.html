@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; form-action 'none'; object-src 'none'; base-uri 'none'"><meta name="theme-color" content="#174e45"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/my-192.png"><meta property="og:title" content="환경 설정 · 데이터 백업 및 복원 | MY"><meta property="og:description" content="MY의 화면 테마와 개인정보 설정을 변경하고, 이 기기의 기록을 서비스별 또는 전체 JSON 파일로 백업하고 복원합니다."><meta property="og:url" content="https://rsdmz9r6s5-prog.github.io/my-salary/settings/"><meta property="og:type" content="website"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "환경 설정 · 데이터 백업 및 복원 | MY", "url": "https://rsdmz9r6s5-prog.github.io/my-salary/settings/", "inLanguage": "ko"}</script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="MY의 화면 테마와 개인정보 설정을 변경하고, 이 기기의 기록을 서비스별 또는 전체 JSON 파일로 백업하고 복원합니다.">
+  <link rel="canonical" href="https://rsdmz9r6s5-prog.github.io/my-salary/settings/">
+  <title>환경 설정 · 데이터 백업 및 복원 | MY</title>
+<link rel="stylesheet" href="../assets/space.css"></head>
+<body data-route="settings"><a class="my-skip" href="#my-content">본문으로 이동</a><header class="mybar"><div><a class="mybrand" aria-label="MY 홈" href="../">MY</a><small>개인 생활 공간</small></div></header><span id="my-content"></span>
+<main class="u-tool" data-service="settings">
+  <h1>환경 설정</h1>
+  <section aria-labelledby="theme-heading">
+    <h2 id="theme-heading">화면</h2>
+    <label for="theme">테마</label>
+    <select id="theme"><option value="system">시스템 설정 따르기</option><option value="light">라이트</option><option value="dark">다크</option></select>
+    <p id="theme-status" role="status" aria-live="polite"></p>
+  </section>
+  <section aria-labelledby="data-heading">
+    <h2 id="data-heading">백업과 복원</h2>
+    <p>이 기기의 기록을 JSON 파일로 보관하세요. 파일에는 선택한 공간의 금융 정보나 개인 기록이 포함될 수 있습니다.</p>
+    <label for="scope">데이터 범위</label>
+    <select id="scope">
+      <option value="all">모든 공간</option><option value="home">홈과 화면 설정</option>
+      <option value="salary">급여·세금 계산기</option><option value="budget">가계부</option>
+      <option value="pay">근무 기록</option><option value="portfolio">투자 포트폴리오</option>
+      <option value="routine">습관·루틴</option><option value="focus">집중 시간</option>
+      <option value="dday">디데이</option><option value="moment">일상 기록</option>
+    </select>
+    <div class="actions"><button id="backup" type="button">백업 파일 저장</button></div>
+    <label for="restore-file">복원할 백업 파일</label>
+    <input type="file" accept=".json,application/json" id="restore-file">
+    <small>MY 통합 백업 파일을 선택하면 포함된 공간을 확인한 뒤 복원할 수 있어요.</small>
+    <p id="restore-summary" aria-live="polite"></p>
+    <button type="button" id="restore" disabled>선택한 기록 복원</button>
+    <details><summary>복원 전 상태로 되돌리기</summary>
+      <p>마지막으로 백업 파일을 복원하기 직전의 기록을 불러옵니다. 위에서 선택한 범위에 적용됩니다.</p>
+      <button type="button" id="recover">이전 기록 복구</button>
+    </details>
+    <details><summary>이 기기의 기록 삭제</summary>
+      <p>선택한 공간의 통합 기록과 복구용 사본을 삭제합니다. 계속 사용하려면 먼저 백업 파일을 저장하세요. 기존 개별 서비스의 원본은 각 서비스에서 관리합니다.</p>
+      <button type="button" id="erase">선택한 기록 삭제</button>
+    </details>
+    <p id="data-status" role="status" aria-live="polite"></p>
+  </section>
+  <section aria-labelledby="privacy-heading"><h2 id="privacy-heading">개인정보와 방문 통계</h2>
+    <p>급여 입력값, 자산, 습관과 일기는 이 브라우저에서 처리합니다. 파일 백업은 직접 선택한 저장 위치에 보관되며 방문 통계 동의는 백업 파일에 포함되지 않습니다.</p>
+    <div id="analytics-controls"></div>
+  </section>
+  <section aria-labelledby="guide-heading"><h2 id="guide-heading">사용 안내</h2>
+    <details><summary>기기나 브라우저를 바꿀 때</summary><p>이전 기기에서 모든 공간을 백업하고 새 기기에서 같은 파일을 복원하세요. 다른 브라우저, 비공개 브라우징, 홈 화면 앱은 저장 공간이 다를 수 있습니다.</p></details>
+    <details><summary>기존 앱의 기록 불러오기</summary><p>같은 브라우저와 같은 사이트 주소에서 기존 기록이 발견되면 해당 공간을 처음 열 때 사본을 만듭니다. 다른 주소나 기기의 기록은 이전 앱의 내보내기로 파일을 받은 뒤 통합된 각 도구의 가져오기를 이용하세요.</p></details>
+    <p>MY UNIVERSE 1.0 · 비상업 검수 버전</p>
+  </section>
+</main>
+<script src="../assets/universe-data.js"></script>
+<script src="../assets/settings.js"></script>
+<script src="../assets/analytics.js"></script><nav class="mytabs" id="my-navigation" aria-label="공간 이동"><div><a href="../">홈</a><a href="../finance/">금융</a><a href="../productivity/">성장</a><a href="../journal/">기록</a><a aria-current="page" href="../settings/">설정</a></div></nav><p role="status" id="my-feedback"></p><script src="../assets/space.js"></script></body></html>
+

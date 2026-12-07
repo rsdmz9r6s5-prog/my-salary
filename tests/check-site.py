@@ -6,6 +6,7 @@ import os
 import re
 import unittest
 import xml.etree.ElementTree as ET
+from site_files import ROUTES
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://rsdmz9r6s5-prog.github.io/my-salary/"
@@ -22,7 +23,7 @@ class Markup(HTMLParser):
 
 class SiteChecks(unittest.TestCase):
     def test_pages(self):
-        self.assertEqual(len(PAGES), 15)
+        self.assertCountEqual([str(p.relative_to(ROOT)).removesuffix("index.html").rstrip("/") for p in PAGES], ROUTES)
         titles, descriptions = set(), set()
         for page in PAGES:
             with self.subTest(page=page):
@@ -33,18 +34,21 @@ class SiteChecks(unittest.TestCase):
                 tags = Markup(html).tags
                 meta = {a.get("name"):a.get("content") for t,a in tags if t=="meta"}
                 self.assertIn("viewport",meta)
-                self.assertEqual(meta["robots"], os.environ.get("SITE_ROBOTS", "index,follow"))
+                self.assertEqual(meta["robots"], os.environ.get("SITE_ROBOTS", "noindex,nofollow"))
                 self.assertNotIn(meta["description"],descriptions)
                 descriptions.add(meta["description"])
                 self.assertEqual(sum(t=="h1" for t,a in tags),1)
                 urls = [a["href"] for t,a in tags if t=="link" and a.get("rel")=="canonical"]
                 self.assertEqual(urls,[BASE+str(page.relative_to(ROOT)).removesuffix("index.html")])
-                self.assertIn("connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;",html)
+                csp = next(a["content"] for t,a in tags if t=="meta" and a.get("http-equiv","").lower()=="content-security-policy")
+                self.assertIn("connect-src",csp)
+                self.assertNotIn("connect-src *",csp)
                 self.assertNotIn("doubleclick.net",html)
                 self.assertNotIn("googlesyndication.com",html)
                 self.assertTrue(any(t=="script" and a.get("src","").endswith("assets/analytics.js") for t,a in tags))
                 self.assertNotIn("adsbygoogle", html)
-                self.assertIn("script-src 'self' https://www.googletagmanager.com;",html)
+                self.assertIn("script-src 'self'",csp)
+                self.assertNotIn("unsafe-eval",csp)
                 self.assertTrue(any(t=="script" and a.get("src") for t,a in tags))
                 for t,a in tags:
                     src = a.get("src") or a.get("href")

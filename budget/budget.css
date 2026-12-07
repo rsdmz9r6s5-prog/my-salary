@@ -1,0 +1,21 @@
+[data-service=budget] .section{display:none;border:none;padding:0;background:transparent}
+[data-service=budget] .section.active{display:block}
+[data-service=budget] .hidden,[data-service=budget] [hidden],[data-service=budget] .file-input{display:none!important}
+[data-service=budget] .balance-card{padding:1rem 0;border-bottom:1px solid var(--line)}
+[data-service=budget] .balance,[data-service=budget] #budgetLeft{display:block;font-size:clamp(1.6rem,6vw,2.4rem);font-weight:650}
+[data-service=budget] .stats,[data-service=budget] .grid2,[data-service=budget] .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+[data-service=budget] .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-block:.75rem}
+[data-service=budget] .tab{min-width:0;margin:0;padding:.35rem .1rem;font-size:.88rem}
+[data-service=budget] .tab.active,[data-service=budget] button[aria-pressed=true]{background:var(--brand);color:var(--surface)}
+[data-service=budget] .nav-symbol{display:block;width:1.1rem;margin:auto}
+[data-service=budget] .month,[data-service=budget] .row,[data-service=budget] .pace-label,[data-service=budget] .settings-line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}
+[data-service=budget] .month{margin-top:1rem}
+[data-service=budget] .pace-daily,[data-service=budget] .allocation-hero,[data-service=budget] .metric{padding:.75rem;background:var(--wash);border-radius:.45rem}
+[data-service=budget] .pace-daily>*,[data-service=budget] .metric>*,[data-service=budget] .stat>*{display:block}
+[data-service=budget] .progress{height:.5rem;background:var(--wash);border-radius:1rem;overflow:hidden;margin:.65rem 0}
+[data-service=budget] .progress div{height:100%;background:var(--brand)}
+[data-service=budget] .progress.time-track div{opacity:.65}
+[data-service=budget] .note,[data-service=budget] .small,[data-service=budget] .muted,[data-service=budget] .empty{font-size:.88rem;color:var(--subtle)}
+[data-service=budget] .item,[data-service=budget] .transaction,[data-service=budget] .detail-row{border-top:1px solid var(--line);padding:.65rem 0}
+[data-service=budget] .primary{min-width:100%}
+[data-service=budget] .trade-amount{display:flex;align-items:center;gap:.5rem}

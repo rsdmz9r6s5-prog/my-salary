@@ -1,7 +1,7 @@
 const { chromium, webkit, firefox } = require('playwright');
 const assert = require('node:assert/strict');
 const origin = 'http://127.0.0.1:8765';
-const paths = ['', 'salary/', 'salary-compare/', 'hourly-pay/', 'tax/', 'net-pay/', 'insurance/', 'tax-checklist/', 'pay-tools/', 'retirement/', 'benefits/', 'convert/', 'work/', 'credits/', 'payroll/'];
+const paths = ['salary-home/', 'salary/', 'salary-compare/', 'hourly-pay/', 'tax/', 'net-pay/', 'insurance/', 'tax-checklist/', 'pay-tools/', 'retirement/', 'benefits/', 'convert/', 'work/', 'credits/', 'payroll/'];
 
 async function testWidth(browser, width) {
   const page = await browser.newPage({ viewport: { width, height: 844 }, isMobile: browser.browserType().name() !== "firefox" && width < 768, hasTouch: width < 1024 });
@@ -26,7 +26,7 @@ async function testWidth(browser, width) {
     }, width);
     assert.ok(fits, path + ' at ' + width);
   }
-  await goto('');
+  await goto('salary-home/');
   await output('payResult', /2,508,000원/);
   await output('hoursResult', /8시간 0분/);
   await fill('start', '22:00');
@@ -69,10 +69,18 @@ async function testWidth(browser, width) {
   await page.click('#clear');
   await page.reload();
   assert.equal(await page.inputValue('#paid'), '');
-  await page.evaluate(() => localStorage.setItem('my-salary-tax-2026','{broken'));
+  const damaged = await page.evaluate(() => {
+    const {salary} = JSON.parse(localStorage.getItem('my-universe.1/manifest'));
+    const key = 'my-universe.1/salary/' + salary.active;
+    const value = localStorage.getItem(key);
+    localStorage.setItem(key,'{broken');
+    return {key,value};
+  });
   await page.reload();
   await output('status',/읽을 수 없습니다/);
-  await page.click('#clear');
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key), damaged.key), '{broken');
+  // Restore only the synthetic test fixture, after verifying that the app did not overwrite it.
+  await page.evaluate(({key,value})=>localStorage.setItem(key,value), damaged);
   await goto('tax-checklist/');
   const box = page.locator('input[type=checkbox]').first();
   await box.check();
@@ -139,7 +147,8 @@ async function testWidth(browser, width) {
       offline.on('request',r => { if (/^https?:/.test(r.url())) requests.push(r.url()); });
       await offline.goto('file:///tmp/my-salary-review.html');
       const frame = offline.frameLocator('iframe');
-      await frame.locator('[data-page="payroll/"]').click();
+      await offline.evaluate(() => { location.hash = 'salary-home/'; });
+      await frame.locator('a[data-page="payroll/"]').click();
       await frame.locator('#grossPay').fill('3200000');
       assert.match(await frame.locator('[data-tool=payroll] output').innerText(),/74,350원/);
       await frame.locator('#insuranceBase').fill('5000000');
